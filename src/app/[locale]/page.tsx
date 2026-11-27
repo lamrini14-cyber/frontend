@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import Image from "next/image";
 import { Star, Zap, Moon, Leaf, ChevronDown, Shield, FlaskConical, Truck } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
 import { formatFCFA } from "@/lib/pricing";
@@ -78,21 +79,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
 
           <div className="flex-1 flex justify-center">
-            <div className="relative w-72 h-72 md:w-96 md:h-96">
-              <div className="absolute inset-0 rounded-full bg-[#D4A843]/15 shadow-[0_0_60px_rgba(212,168,67,0.3)]" />
-              <div className="absolute inset-4 rounded-full bg-white/5 flex items-center justify-center backdrop-blur-sm border border-white/10">
-                <div className="text-center text-white">
-                  <div
-                    className="text-7xl md:text-8xl font-bold text-[#D4A843]"
-                    style={{ fontFamily: "DM Serif Display, Georgia, serif" }}
-                  >
-                    SY
-                  </div>
-                  <div className="text-base mt-2 opacity-80 tracking-widest uppercase text-xs">Sunu Yarama</div>
-                  <div className="text-sm mt-3 opacity-60 border-t border-white/20 pt-3 mx-8">
-                    La pharmacie naturelle<br />du Sénégal
-                  </div>
-                </div>
+            <div className="relative w-full max-w-[520px]">
+              <div className="absolute -inset-4 rounded-3xl bg-[#D4A843]/10 blur-2xl" />
+              <Image
+                src="/images/hero-products.jpg"
+                alt="SUNU YARAMA — GABA Gummies, Flat Tummy Gummies, D3+B12"
+                width={1024}
+                height={768}
+                className="relative rounded-2xl shadow-2xl w-full h-auto"
+                priority
+              />
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm rounded-full px-5 py-2 shadow-lg flex items-center gap-3 text-xs font-semibold text-[#1A1A1A]">
+                <span className="flex items-center gap-1"><Moon size={12} className="text-[#1B4332]" /> Sommeil</span>
+                <span className="text-gray-300">|</span>
+                <span className="flex items-center gap-1"><Leaf size={12} className="text-[#7B4D2E]" /> Digestion</span>
+                <span className="text-gray-300">|</span>
+                <span className="flex items-center gap-1"><Zap size={12} className="text-[#C4652E]" /> Énergie</span>
               </div>
             </div>
           </div>
