@@ -19,6 +19,7 @@ export interface Product {
   color: string;
   gradientFrom: string;
   gradientTo: string;
+  imageSrc: string;
 }
 
 export const PRODUCTS: Product[] = [
@@ -32,6 +33,7 @@ export const PRODUCTS: Product[] = [
     color: "#1B4332",
     gradientFrom: "#1B4332",
     gradientTo: "#2D6A4F",
+    imageSrc: "/images/products/nuit-calm.jpg",
   },
   {
     slug: "energie-vit",
@@ -43,6 +45,7 @@ export const PRODUCTS: Product[] = [
     color: "#C4652E",
     gradientFrom: "#C4652E",
     gradientTo: "#E8B84A",
+    imageSrc: "/images/products/energie-vit.jpg",
   },
   {
     slug: "confort-digest",
@@ -54,6 +57,7 @@ export const PRODUCTS: Product[] = [
     color: "#7B4D2E",
     gradientFrom: "#7B4D2E",
     gradientTo: "#C4652E",
+    imageSrc: "/images/products/confort-digest.jpg",
   },
 ];
 

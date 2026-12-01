@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Star } from "lucide-react";
 import type { Product } from "@/lib/products";
@@ -32,14 +33,19 @@ export default function ProductCard({ product, locale, hideOffer = false }: Prop
     <div className="bg-white rounded-3xl shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col h-full">
       <Link href={`/${locale}/products/${product.slug}`} className="block flex-shrink-0">
         <div
-          className="h-52 flex items-center justify-center"
+          className="h-56 flex items-center justify-center relative overflow-hidden"
           style={{ background: `linear-gradient(135deg, ${product.gradientFrom}, ${product.gradientTo})` }}
         >
-          <div className="text-center text-white">
-            <div className="text-4xl font-bold mb-2" style={{ fontFamily: "DM Serif Display, Georgia, serif" }}>
-              {product.name.slice(0, 1)}
-            </div>
-            <div className="text-lg font-semibold">{product.name}</div>
+          <div className="absolute inset-0 bg-white/70" />
+          <Image
+            src={product.imageSrc}
+            alt={`${product.name} SUNU YARAMA gummies`}
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-contain p-3 transition-transform duration-300 hover:scale-105"
+          />
+          <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-[#0D6E6E] shadow-sm">
+            60 gummies
           </div>
         </div>
       </Link>

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Star, ChevronDown, Shield, Clock, Calendar, Pill, CheckCircle2, ArrowRight } from "lucide-react";
 import { PRODUCTS, getProduct, VALID_SLUGS } from "@/lib/products";
@@ -63,7 +64,7 @@ export default async function PDPPage({
                 className="w-full aspect-square rounded-3xl flex items-center justify-center relative overflow-hidden"
                 style={{ background: `linear-gradient(135deg, ${product.gradientFrom}, ${product.gradientTo})` }}
               >
-                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
                   <span className="bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
                     <Shield size={10} /> GMP Certifié
                   </span>
@@ -71,15 +72,18 @@ export default async function PDPPage({
                     60 gummies
                   </span>
                 </div>
-                <div className="text-center text-white">
-                  <div
-                    className="text-7xl font-bold mb-4"
-                    style={{ fontFamily: "DM Serif Display, Georgia, serif" }}
-                  >
-                    {product.name.slice(0, 1)}
-                  </div>
-                  <div className="text-2xl font-semibold">{product.name}</div>
-                  <div className="text-sm opacity-80 mt-2">{tp("wo_subtitle")}</div>
+                <div className="absolute inset-0 bg-white/70" />
+                <Image
+                  src={product.imageSrc}
+                  alt={`${product.name} SUNU YARAMA gummies`}
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-contain p-4"
+                />
+                <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/90 backdrop-blur-sm px-4 py-3 shadow-lg z-10">
+                  <div className="text-lg font-bold text-[#1A1A1A]">{product.name}</div>
+                  <div className="text-xs text-[#6B7280] mt-0.5">{tp("wo_subtitle")}</div>
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
